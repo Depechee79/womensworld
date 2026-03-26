@@ -13,7 +13,8 @@
     "hero": {
       "title": "Maquillaje que cuenta historias",
       "subtitle": "Maquillaje profesional a domicilio en Barcelona",
-      "cta": "Reserva tu cita"
+      "cta": "Reserva tu cita",
+      "scroll": "Scroll"
     },
     "services": {
       "title": "Servicios",
@@ -25,6 +26,12 @@
     },
     "testimonials": {
       "title": "Lo que dicen mis clientas"
+    },
+    "cta": {
+      "title": "\u00bfLista para brillar?",
+      "subtitle": "Reserva tu cita y d\u00e9jame crear el look perfecto para ti",
+      "booking": "Reservar cita",
+      "contact": "Escr\u00edbeme"
     }
   },
   "portfolio": {
@@ -44,45 +51,107 @@
   "services": {
     "title": "Servicios",
     "subtitle": "Maquillaje profesional para cada ocasión",
+    "viewMore": "Ver más",
     "bridal": {
       "title": "Novias",
-      "subtitle": "Tu día perfecto merece un maquillaje perfecto"
+      "subtitle": "Tu día perfecto merece un maquillaje perfecto",
+      "description": "Cada novia merece sentirse radiante en su gran día. Ofrezco un servicio completo de maquillaje nupcial que incluye una prueba previa para encontrar el look perfecto, y el maquillaje completo el día de la boda con acompañamiento y retoques durante toda la celebración.",
+      "includes1": "Prueba de maquillaje previa",
+      "includes2": "Maquillaje completo día de la boda",
+      "includes3": "Desplazamiento incluido en toda España",
+      "includes4": "Servicio para damas de honor",
+      "includes5": "Acompañamiento y retoques durante la ceremonia"
     },
     "photography": {
       "title": "Fotografía y Moda",
-      "subtitle": "Maquillaje profesional para sesiones y editoriales"
+      "subtitle": "Maquillaje profesional para sesiones y editoriales",
+      "description": "Experiencia en set con fotógrafos, directores creativos y agencias. Maquillaje profesional adaptado a cada concepto creativo, desde editoriales de moda hasta campañas publicitarias. Preparación completa de modelo con retoques entre cambios de look.",
+      "includes1": "Maquillaje para sesiones fotográficas",
+      "includes2": "Preparación completa de modelo",
+      "includes3": "Acompañamiento durante todo el shooting",
+      "includes4": "Retoques entre cambios de look"
     },
     "hotel": {
       "title": "Hoteles a Domicilio",
-      "subtitle": "Servicios de belleza donde tú estés"
+      "subtitle": "Servicios de belleza donde tú estés",
+      "description": "Servicios de belleza profesional directamente en tu hotel o domicilio en Barcelona. Ideal para empresarias, turistas e invitadas a eventos que buscan un servicio de calidad sin desplazarse. Maquillaje, peinados, hidratación capilar y coloración.",
+      "includes1": "Maquillaje profesional",
+      "includes2": "Peinados",
+      "includes3": "Hidratación capilar",
+      "includes4": "Coloración",
+      "includes5": "Servicio para empresarias, turistas e invitadas a eventos"
     },
     "led": {
       "title": "Máscara LED Facial",
-      "subtitle": "Tratamiento de cortesía para tu piel"
+      "subtitle": "Tratamiento de cortesía para tu piel",
+      "description": "Como parte de mi compromiso con el cuidado integral, ofrezco la máscara LED facial como cortesía en servicios seleccionados. Este tratamiento no invasivo utiliza luz LED de diferentes longitudes de onda para estimular la regeneración celular, mejorar la textura de la piel y potenciar la luminosidad natural del rostro.",
+      "includes1": "Tratamiento LED de cortesía",
+      "includes2": "Estimulación de la regeneración celular",
+      "includes3": "Mejora de la textura de la piel",
+      "includes4": "Potenciación de la luminosidad natural"
     },
     "includes": "Incluye",
-    "priceFrom": "Desde {price}"
+    "priceFrom": "Desde {price}",
+    "bookService": "Reservar este servicio"
   },
   "about": {
     "title": "Sobre mí",
-    "subtitle": "La historia detrás de Womensworld"
+    "subtitle": "La historia detrás de Womensworld",
+    "bio": "Soy Johana Osorio, estilista profesional formada en Colombia. Me trasladé a Europa donde perfeccioné mi técnica y durante cuatro años dirigí mi propio negocio de moda, peluquería y estética. Fui la maquilladora de Raquel Robles, Miss Global España, acompañándola en sesiones fotográficas, entrevistas y eventos. He aparecido en publicaciones como GEZNO Magazine y GX Magazine. Ahora ofrezco servicios personalizados y exclusivos a domicilio desde Barcelona: maquillaje nupcial, sesiones de fotografía y moda, y servicios de belleza en hoteles.",
+    "milestone1": "Formación profesional en Colombia",
+    "milestone2": "Perfeccionamiento de técnica en Europa",
+    "milestone3": "Cuatro años dirigiendo su propio negocio",
+    "milestone4": "Maquilladora de Miss Global España",
+    "milestone5": "Establecimiento en Barcelona",
+    "ctaText": "¿Quieres trabajar conmigo?"
   },
   "luluNina": {
     "title": "Lulú Nina",
-    "subtitle": "Mi compañera de aventuras y co-modelo"
+    "subtitle": "Mi compañera de aventuras y co-modelo",
+    "bio": "Lulú Nina es mi Pomerania y compañera inseparable. Más que una mascota, es parte de la marca Womensworld. Ha participado como co-modelo en sesiones fotográficas profesionales y ha aparecido en revistas junto a mí. Su presencia aporta un toque único y diferenciador que hace que cada sesión sea especial.",
+    "appearances": "Apariciones destacadas",
+    "appearance1": "Sesiones fotográficas profesionales",
+    "appearance2": "Publicaciones en revistas de moda",
+    "appearance3": "Eventos de la industria",
+    "appearance4": "Contenido para redes sociales"
   },
   "press": {
     "title": "Prensa y Medios",
-    "subtitle": "Apariciones y colaboraciones destacadas"
+    "subtitle": "Apariciones y colaboraciones destacadas",
+    "gezno": {
+      "name": "GEZNO Magazine",
+      "description": "Editorial de moda y belleza con cobertura internacional"
+    },
+    "gx": {
+      "name": "GX Magazine",
+      "description": "Publicación de estilo de vida y tendencias"
+    },
+    "missGlobal": {
+      "name": "Miss Global España",
+      "description": "Maquilladora oficial de Raquel Robles, Miss Global España"
+    }
   },
   "professionals": {
     "title": "Para Profesionales",
     "subtitle": "Colabora conmigo en tu próximo proyecto",
-    "downloadKit": "Descargar kit de prensa"
+    "whyTitle": "¿Por qué trabajar conmigo?",
+    "why1": "Experiencia internacional en moda y editorial",
+    "why2": "Maquilladora de Miss Global España",
+    "why3": "Publicada en GEZNO Magazine y GX Magazine",
+    "why4": "Disponibilidad y profesionalidad en cada proyecto",
+    "credentialsTitle": "Credenciales",
+    "credential1": "Formación profesional en estilismo y maquillaje",
+    "credential2": "Más de 4 años dirigiendo negocio propio",
+    "credential3": "Experiencia en set con fotógrafos y agencias",
+    "credential4": "Portfolio verificable con trabajos publicados",
+    "downloadKit": "Descargar kit de prensa",
+    "ctaText": "¿Tienes un proyecto en mente?"
   },
   "booking": {
     "title": "Reservar Cita",
-    "subtitle": "Selecciona el servicio y la fecha que prefieras"
+    "subtitle": "Selecciona el servicio y la fecha que prefieras",
+    "calendarPlaceholder": "Calendario de reservas",
+    "whatsappAlternative": "¿Prefieres contactarme directamente? Escríbeme por WhatsApp y organizamos tu cita."
   },
   "contact": {
     "title": "Contacto",
@@ -107,8 +176,53 @@
       "success": "¡Mensaje enviado! Te responderé lo antes posible.",
       "error": "Ha ocurrido un error. Inténtalo de nuevo o escríbeme por WhatsApp."
     },
+    "info": {
+      "title": "Información de contacto",
+      "phone": "Teléfono",
+      "email": "Email",
+      "instagram": "Instagram",
+      "location": "Ubicación",
+      "locationValue": "Barcelona, Eixample"
+    },
     "whatsapp": "Escríbeme por WhatsApp",
     "whatsappMessage": "Hola Johana, me gustaría información sobre tus servicios de maquillaje."
+  },
+  "legal": {
+    "privacy": {
+      "title": "Política de Privacidad",
+      "subtitle": "Última actualización: marzo 2026",
+      "intro": "En cumplimiento del Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica de Protección de Datos y Garantía de los Derechos Digitales (LOPDGDD), le informamos sobre el tratamiento de sus datos personales.",
+      "section1Title": "Responsable del tratamiento",
+      "section1Text": "Johana Osorio, con domicilio en Barcelona, España. Puede contactarnos a través del email Elpoderfemenino29@gmail.com.",
+      "section2Title": "Finalidad del tratamiento",
+      "section2Text": "Sus datos personales serán tratados con las siguientes finalidades: gestión de citas y reservas, atención de consultas y solicitudes de información, envío de comunicaciones relacionadas con los servicios contratados.",
+      "section3Title": "Base legal",
+      "section3Text": "El tratamiento de sus datos se basa en el consentimiento del interesado, la ejecución de un contrato o la aplicación de medidas precontractuales, y el cumplimiento de obligaciones legales.",
+      "section4Title": "Derechos del interesado",
+      "section4Text": "Usted tiene derecho a acceder, rectificar, suprimir sus datos, así como otros derechos recogidos en la normativa vigente. Puede ejercer estos derechos contactándonos en Elpoderfemenino29@gmail.com."
+    },
+    "cookies": {
+      "title": "Política de Cookies",
+      "subtitle": "Última actualización: marzo 2026",
+      "intro": "Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de navegación y ofrecer contenidos de interés.",
+      "section1Title": "¿Qué son las cookies?",
+      "section1Text": "Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Permiten que el sitio recuerde sus acciones y preferencias durante un período de tiempo.",
+      "section2Title": "Tipos de cookies que utilizamos",
+      "section2Text": "Cookies técnicas necesarias para el funcionamiento del sitio, cookies analíticas para comprender cómo los visitantes interactúan con el sitio web (Google Analytics), y cookies de preferencia para recordar sus ajustes de idioma y configuración.",
+      "section3Title": "Gestión de cookies",
+      "section3Text": "Puede configurar su navegador para rechazar las cookies o ser avisado cuando se envía una cookie. Sin embargo, algunas funcionalidades del sitio pueden no estar disponibles si desactiva las cookies."
+    },
+    "legalNotice": {
+      "title": "Aviso Legal",
+      "subtitle": "Última actualización: marzo 2026",
+      "intro": "En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes aspectos legales.",
+      "section1Title": "Datos identificativos",
+      "section1Text": "Titular: Johana Osorio. Domicilio: Barcelona, España. Email: Elpoderfemenino29@gmail.com. Teléfono: +34 644 147 783.",
+      "section2Title": "Propiedad intelectual",
+      "section2Text": "Todos los contenidos de este sitio web, incluyendo textos, fotografías, gráficos, imágenes, logotipos, iconos y cualquier otro material, están protegidos por las leyes de propiedad intelectual. Queda prohibida su reproducción, distribución o transformación sin autorización expresa.",
+      "section3Title": "Limitación de responsabilidad",
+      "section3Text": "Womensworld no se hace responsable de los daños que pudieran derivarse del uso de este sitio web, ni de la información contenida en el mismo. Los enlaces a sitios web de terceros se proporcionan únicamente con fines informativos."
+    }
   },
   "common": {
     "readMore": "Leer más",
@@ -127,6 +241,8 @@
   "errors": {
     "required": "Este campo es obligatorio",
     "invalidEmail": "Introduce un email válido",
+    "invalidPhone": "Introduce un teléfono válido",
+    "minLength": "Mínimo {min} caracteres",
     "notFound": "Página no encontrada",
     "notFoundDescription": "La página que buscas no existe o ha sido movida.",
     "generic": "Ha ocurrido un error inesperado"
@@ -144,9 +260,37 @@
       "title": "Servicios — Womensworld | Maquillaje Profesional a Domicilio",
       "description": "Servicios de maquillaje profesional en Barcelona: novias, sesiones fotográficas, hoteles y máscara LED facial."
     },
+    "servicesBridal": {
+      "title": "Maquillaje de Novias — Womensworld | Barcelona",
+      "description": "Maquillaje profesional para novias en Barcelona. Prueba previa, maquillaje completo el día de la boda y desplazamiento a toda España."
+    },
+    "servicesPhotography": {
+      "title": "Maquillaje para Fotografía y Moda — Womensworld | Barcelona",
+      "description": "Maquillaje profesional para sesiones fotográficas, editoriales y moda en Barcelona. Preparación de modelo y acompañamiento en set."
+    },
+    "servicesHotel": {
+      "title": "Maquillaje a Domicilio en Hoteles — Womensworld | Barcelona",
+      "description": "Servicios de belleza a domicilio en hoteles de Barcelona: maquillaje, peinados, hidratación capilar y coloración."
+    },
+    "servicesLed": {
+      "title": "Máscara LED Facial — Womensworld | Barcelona",
+      "description": "Tratamiento de máscara LED facial de cortesía incluido en servicios seleccionados. Rejuvenecimiento y cuidado profesional de la piel."
+    },
     "about": {
       "title": "Sobre Mí — Johana Osorio | Maquilladora Profesional Barcelona",
       "description": "Conozca a Johana Osorio, estilista colombiana afincada en Barcelona. Maquilladora de Miss Global España y publicada en GEZNO Magazine."
+    },
+    "luluNina": {
+      "title": "Lulú Nina — Womensworld | La Co-modelo de Johana Osorio",
+      "description": "Conoce a Lulú Nina, la Pomerania co-modelo de Johana Osorio. Presente en sesiones fotográficas, revistas y eventos."
+    },
+    "press": {
+      "title": "Prensa y Medios — Womensworld | Johana Osorio en los Medios",
+      "description": "Apariciones de Johana Osorio en GEZNO Magazine, GX Magazine, Miss Global España y más publicaciones."
+    },
+    "professionals": {
+      "title": "Para Profesionales — Womensworld | Colaboraciones y Kit de Prensa",
+      "description": "Colabora con Johana Osorio en tu próximo proyecto. Kit de prensa, credenciales y experiencia en moda y editorial."
     },
     "contact": {
       "title": "Contacto — Womensworld | Reserva tu Cita de Maquillaje",
@@ -155,6 +299,18 @@
     "booking": {
       "title": "Reservar Cita — Womensworld | Maquillaje Profesional Barcelona",
       "description": "Reserva tu cita de maquillaje profesional con Johana Osorio. Consulta disponibilidad y elige la fecha perfecta."
+    },
+    "privacy": {
+      "title": "Política de Privacidad — Womensworld",
+      "description": "Política de privacidad de Womensworld by Johana Osorio. Información sobre el tratamiento de datos personales."
+    },
+    "cookies": {
+      "title": "Política de Cookies — Womensworld",
+      "description": "Política de cookies de Womensworld by Johana Osorio. Información sobre el uso de cookies en este sitio web."
+    },
+    "legalNotice": {
+      "title": "Aviso Legal — Womensworld",
+      "description": "Aviso legal de Womensworld by Johana Osorio. Condiciones de uso, propiedad intelectual e información legal."
     }
   },
   "cookie": {

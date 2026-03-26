@@ -13,7 +13,8 @@
     "hero": {
       "title": "Makeup that tells stories",
       "subtitle": "Professional makeup at your doorstep in Barcelona",
-      "cta": "Book your appointment"
+      "cta": "Book your appointment",
+      "scroll": "Scroll"
     },
     "services": {
       "title": "Services",
@@ -25,6 +26,12 @@
     },
     "testimonials": {
       "title": "What my clients say"
+    },
+    "cta": {
+      "title": "Ready to shine?",
+      "subtitle": "Book your appointment and let me create the perfect look for you",
+      "booking": "Book appointment",
+      "contact": "Get in touch"
     }
   },
   "portfolio": {
@@ -44,45 +51,107 @@
   "services": {
     "title": "Services",
     "subtitle": "Professional makeup for every occasion",
+    "viewMore": "Learn more",
     "bridal": {
       "title": "Bridal",
-      "subtitle": "Your perfect day deserves perfect makeup"
+      "subtitle": "Your perfect day deserves perfect makeup",
+      "description": "Every bride deserves to feel radiant on her big day. I offer a complete bridal makeup service that includes a pre-wedding trial to find the perfect look, and full makeup on the wedding day with touch-ups throughout the celebration.",
+      "includes1": "Pre-wedding makeup trial",
+      "includes2": "Full wedding day makeup",
+      "includes3": "Travel included throughout Spain",
+      "includes4": "Bridesmaid services",
+      "includes5": "Ceremony and session touch-ups"
     },
     "photography": {
       "title": "Photography & Fashion",
-      "subtitle": "Professional makeup for shoots and editorials"
+      "subtitle": "Professional makeup for shoots and editorials",
+      "description": "On-set experience with photographers, creative directors and agencies. Professional makeup tailored to each creative concept, from fashion editorials to advertising campaigns. Full model preparation with touch-ups between look changes.",
+      "includes1": "Makeup for photo shoots",
+      "includes2": "Full model preparation",
+      "includes3": "On-set support throughout the shoot",
+      "includes4": "Touch-ups between look changes"
     },
     "hotel": {
       "title": "Hotel & Home Service",
-      "subtitle": "Beauty services wherever you are"
+      "subtitle": "Beauty services wherever you are",
+      "description": "Professional beauty services delivered directly to your hotel or home in Barcelona. Ideal for business travellers, tourists and event guests seeking quality service without the commute. Makeup, hairstyling, hair hydration and colouring.",
+      "includes1": "Professional makeup",
+      "includes2": "Hairstyling",
+      "includes3": "Hair hydration treatment",
+      "includes4": "Hair colouring",
+      "includes5": "Service for business travellers, tourists and event guests"
     },
     "led": {
       "title": "LED Facial Mask",
-      "subtitle": "Complimentary skin treatment"
+      "subtitle": "Complimentary skin treatment",
+      "description": "As part of my commitment to holistic care, I offer the LED facial mask as a complimentary add-on with selected services. This non-invasive treatment uses LED light of different wavelengths to stimulate cell regeneration, improve skin texture and enhance the natural radiance of your face.",
+      "includes1": "Complimentary LED treatment",
+      "includes2": "Cell regeneration stimulation",
+      "includes3": "Skin texture improvement",
+      "includes4": "Natural radiance enhancement"
     },
     "includes": "Includes",
-    "priceFrom": "From {price}"
+    "priceFrom": "From {price}",
+    "bookService": "Book this service"
   },
   "about": {
     "title": "About Me",
-    "subtitle": "The story behind Womensworld"
+    "subtitle": "The story behind Womensworld",
+    "bio": "I'm Johana Osorio, a professional stylist trained in Colombia. I moved to Europe where I perfected my technique and ran my own fashion, hairdressing and beauty business for four years. I was the makeup artist for Raquel Robles, Miss Global Spain, accompanying her to photo shoots, interviews and events. I have been featured in publications such as GEZNO Magazine and GX Magazine. Now I offer personalised and exclusive services at your doorstep from Barcelona: bridal makeup, photography and fashion sessions, and hotel beauty services.",
+    "milestone1": "Professional training in Colombia",
+    "milestone2": "Technique perfected in Europe",
+    "milestone3": "Four years running her own business",
+    "milestone4": "Miss Global Spain makeup artist",
+    "milestone5": "Established in Barcelona",
+    "ctaText": "Want to work with me?"
   },
   "luluNina": {
     "title": "Lulú Nina",
-    "subtitle": "My adventure partner and co-model"
+    "subtitle": "My adventure partner and co-model",
+    "bio": "Lulú Nina is my Pomeranian and inseparable companion. More than a pet, she is part of the Womensworld brand. She has participated as a co-model in professional photo shoots and has appeared in magazines alongside me. Her presence brings a unique touch that makes every session special.",
+    "appearances": "Notable appearances",
+    "appearance1": "Professional photo shoots",
+    "appearance2": "Fashion magazine features",
+    "appearance3": "Industry events",
+    "appearance4": "Social media content"
   },
   "press": {
     "title": "Press & Media",
-    "subtitle": "Featured appearances and collaborations"
+    "subtitle": "Featured appearances and collaborations",
+    "gezno": {
+      "name": "GEZNO Magazine",
+      "description": "International fashion and beauty editorial"
+    },
+    "gx": {
+      "name": "GX Magazine",
+      "description": "Lifestyle and trends publication"
+    },
+    "missGlobal": {
+      "name": "Miss Global Spain",
+      "description": "Official makeup artist for Raquel Robles, Miss Global Spain"
+    }
   },
   "professionals": {
     "title": "For Professionals",
     "subtitle": "Collaborate with me on your next project",
-    "downloadKit": "Download press kit"
+    "whyTitle": "Why work with me?",
+    "why1": "International experience in fashion and editorial",
+    "why2": "Miss Global Spain makeup artist",
+    "why3": "Featured in GEZNO Magazine and GX Magazine",
+    "why4": "Availability and professionalism on every project",
+    "credentialsTitle": "Credentials",
+    "credential1": "Professional training in styling and makeup",
+    "credential2": "Over 4 years running her own business",
+    "credential3": "On-set experience with photographers and agencies",
+    "credential4": "Verifiable portfolio with published work",
+    "downloadKit": "Download press kit",
+    "ctaText": "Have a project in mind?"
   },
   "booking": {
     "title": "Book an Appointment",
-    "subtitle": "Choose your preferred service and date"
+    "subtitle": "Choose your preferred service and date",
+    "calendarPlaceholder": "Booking calendar",
+    "whatsappAlternative": "Prefer to reach out directly? Message me on WhatsApp and we'll arrange your appointment."
   },
   "contact": {
     "title": "Contact",
@@ -107,8 +176,53 @@
       "success": "Message sent! I'll get back to you as soon as possible.",
       "error": "Something went wrong. Please try again or reach me via WhatsApp."
     },
+    "info": {
+      "title": "Contact information",
+      "phone": "Phone",
+      "email": "Email",
+      "instagram": "Instagram",
+      "location": "Location",
+      "locationValue": "Barcelona, Eixample"
+    },
     "whatsapp": "Message me on WhatsApp",
     "whatsappMessage": "Hi Johana, I'd like information about your makeup services."
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "Last updated: March 2026",
+      "intro": "In compliance with the General Data Protection Regulation (GDPR), we inform you about the processing of your personal data.",
+      "section1Title": "Data controller",
+      "section1Text": "Johana Osorio, based in Barcelona, Spain. You can contact us at Elpoderfemenino29@gmail.com.",
+      "section2Title": "Purpose of processing",
+      "section2Text": "Your personal data will be processed for the following purposes: appointment and booking management, handling enquiries and information requests, sending communications related to contracted services.",
+      "section3Title": "Legal basis",
+      "section3Text": "The processing of your data is based on the consent of the data subject, the performance of a contract or the application of pre-contractual measures, and compliance with legal obligations.",
+      "section4Title": "Data subject rights",
+      "section4Text": "You have the right to access, rectify and delete your data, as well as other rights under current legislation. You may exercise these rights by contacting us at Elpoderfemenino29@gmail.com."
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "subtitle": "Last updated: March 2026",
+      "intro": "This website uses its own and third-party cookies to improve the browsing experience and offer content of interest.",
+      "section1Title": "What are cookies?",
+      "section1Text": "Cookies are small text files that are stored on your device when you visit a website. They allow the site to remember your actions and preferences over a period of time.",
+      "section2Title": "Types of cookies we use",
+      "section2Text": "Technical cookies necessary for the functioning of the site, analytical cookies to understand how visitors interact with the website (Google Analytics), and preference cookies to remember your language and configuration settings.",
+      "section3Title": "Managing cookies",
+      "section3Text": "You can configure your browser to reject cookies or be notified when a cookie is sent. However, some site functionalities may not be available if you disable cookies."
+    },
+    "legalNotice": {
+      "title": "Legal Notice",
+      "subtitle": "Last updated: March 2026",
+      "intro": "In compliance with Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), we provide the following legal information.",
+      "section1Title": "Identification data",
+      "section1Text": "Owner: Johana Osorio. Address: Barcelona, Spain. Email: Elpoderfemenino29@gmail.com. Phone: +34 644 147 783.",
+      "section2Title": "Intellectual property",
+      "section2Text": "All content on this website, including text, photographs, graphics, images, logos, icons and any other material, is protected by intellectual property laws. Reproduction, distribution or transformation without express authorisation is prohibited.",
+      "section3Title": "Limitation of liability",
+      "section3Text": "Womensworld is not responsible for any damages arising from the use of this website or the information contained therein. Links to third-party websites are provided for informational purposes only."
+    }
   },
   "common": {
     "readMore": "Read more",
@@ -127,6 +241,8 @@
   "errors": {
     "required": "This field is required",
     "invalidEmail": "Please enter a valid email",
+    "invalidPhone": "Please enter a valid phone number",
+    "minLength": "Minimum {min} characters",
     "notFound": "Page not found",
     "notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
     "generic": "An unexpected error occurred"
@@ -144,9 +260,37 @@
       "title": "Services — Womensworld | Professional Makeup at Your Doorstep",
       "description": "Professional makeup services in Barcelona: bridal, photo shoots, hotels and LED facial mask."
     },
+    "servicesBridal": {
+      "title": "Bridal Makeup — Womensworld | Barcelona",
+      "description": "Professional bridal makeup in Barcelona. Pre-wedding trial, full wedding day makeup and travel throughout Spain."
+    },
+    "servicesPhotography": {
+      "title": "Photography & Fashion Makeup — Womensworld | Barcelona",
+      "description": "Professional makeup for photo shoots, editorials and fashion in Barcelona. Model preparation and on-set support."
+    },
+    "servicesHotel": {
+      "title": "Hotel Makeup Service — Womensworld | Barcelona",
+      "description": "Professional beauty services at your hotel in Barcelona: makeup, hairstyling, hair hydration and colouring."
+    },
+    "servicesLed": {
+      "title": "LED Facial Mask — Womensworld | Barcelona",
+      "description": "Complimentary LED facial mask treatment included with selected services. Professional skin rejuvenation and care."
+    },
     "about": {
       "title": "About Me — Johana Osorio | Professional Makeup Artist Barcelona",
       "description": "Meet Johana Osorio, Colombian stylist based in Barcelona. Miss Global Spain's makeup artist, featured in GEZNO Magazine."
+    },
+    "luluNina": {
+      "title": "Lulú Nina — Womensworld | Johana Osorio's Co-model",
+      "description": "Meet Lulú Nina, Johana Osorio's Pomeranian co-model. Featured in photo shoots, magazines and events."
+    },
+    "press": {
+      "title": "Press & Media — Womensworld | Johana Osorio in the Media",
+      "description": "Johana Osorio's appearances in GEZNO Magazine, GX Magazine, Miss Global Spain and more."
+    },
+    "professionals": {
+      "title": "For Professionals — Womensworld | Collaborations & Press Kit",
+      "description": "Collaborate with Johana Osorio on your next project. Press kit, credentials and fashion and editorial experience."
     },
     "contact": {
       "title": "Contact — Womensworld | Book Your Makeup Appointment",
@@ -155,6 +299,18 @@
     "booking": {
       "title": "Book Appointment — Womensworld | Professional Makeup Barcelona",
       "description": "Book your professional makeup appointment with Johana Osorio. Check availability and choose the perfect date."
+    },
+    "privacy": {
+      "title": "Privacy Policy — Womensworld",
+      "description": "Womensworld by Johana Osorio privacy policy. Information about personal data processing."
+    },
+    "cookies": {
+      "title": "Cookie Policy — Womensworld",
+      "description": "Womensworld by Johana Osorio cookie policy. Information about the use of cookies on this website."
+    },
+    "legalNotice": {
+      "title": "Legal Notice — Womensworld",
+      "description": "Womensworld by Johana Osorio legal notice. Terms of use, intellectual property and legal information."
     }
   },
   "cookie": {
