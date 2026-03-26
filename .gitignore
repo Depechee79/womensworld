@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+.next/
+out/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vercel
+.vercel/
+
+# Sanity
+sanity/dist/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# Reference materials (not part of the project source)
+pictures/
+*.pdf
+
+# Misc
+*.log
+npm-debug.log*
