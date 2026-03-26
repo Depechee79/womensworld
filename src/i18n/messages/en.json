@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "about": "About",
+    "luluNina": "Lulú Nina",
+    "press": "Press",
+    "professionals": "For Professionals",
+    "contact": "Contact",
+    "booking": "Book Now"
+  },
+  "home": {
+    "hero": {
+      "title": "Makeup that tells stories",
+      "subtitle": "Professional makeup at your doorstep in Barcelona",
+      "cta": "Book your appointment"
+    },
+    "services": {
+      "title": "Services",
+      "subtitle": "Every face is a unique canvas"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "viewAll": "View full portfolio"
+    },
+    "testimonials": {
+      "title": "What my clients say"
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "subtitle": "A selection of my most recent work",
+    "filter": {
+      "all": "All",
+      "bridal": "Bridal",
+      "editorial": "Editorial",
+      "fashion": "Fashion",
+      "hotel": "Hotels"
+    },
+    "images": "{count, plural, one {# image} other {# images}}",
+    "client": "Client",
+    "photographer": "Photographer"
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "Professional makeup for every occasion",
+    "bridal": {
+      "title": "Bridal",
+      "subtitle": "Your perfect day deserves perfect makeup"
+    },
+    "photography": {
+      "title": "Photography & Fashion",
+      "subtitle": "Professional makeup for shoots and editorials"
+    },
+    "hotel": {
+      "title": "Hotel & Home Service",
+      "subtitle": "Beauty services wherever you are"
+    },
+    "led": {
+      "title": "LED Facial Mask",
+      "subtitle": "Complimentary skin treatment"
+    },
+    "includes": "Includes",
+    "priceFrom": "From {price}"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "The story behind Womensworld"
+  },
+  "luluNina": {
+    "title": "Lulú Nina",
+    "subtitle": "My adventure partner and co-model"
+  },
+  "press": {
+    "title": "Press & Media",
+    "subtitle": "Featured appearances and collaborations"
+  },
+  "professionals": {
+    "title": "For Professionals",
+    "subtitle": "Collaborate with me on your next project",
+    "downloadKit": "Download press kit"
+  },
+  "booking": {
+    "title": "Book an Appointment",
+    "subtitle": "Choose your preferred service and date"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "I'd love to hear from you",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "service": "Service you're interested in",
+      "serviceOptions": {
+        "bridal": "Bridal makeup",
+        "photography": "Photo shoot",
+        "hotel": "Home service",
+        "led": "LED facial mask",
+        "other": "Other"
+      },
+      "message": "Message",
+      "consent": "I have read and accept the",
+      "privacyPolicy": "Privacy Policy",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "success": "Message sent! I'll get back to you as soon as possible.",
+      "error": "Something went wrong. Please try again or reach me via WhatsApp."
+    },
+    "whatsapp": "Message me on WhatsApp",
+    "whatsappMessage": "Hi Johana, I'd like information about your makeup services."
+  },
+  "common": {
+    "readMore": "Read more",
+    "bookNow": "Book now",
+    "viewMore": "View more",
+    "backToHome": "Back to home",
+    "loading": "Loading...",
+    "close": "Close"
+  },
+  "footer": {
+    "copyright": "© {year} Womensworld by Johana Osorio",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "legal": "Legal Notice"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email",
+    "notFound": "Page not found",
+    "notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
+    "generic": "An unexpected error occurred"
+  },
+  "meta": {
+    "home": {
+      "title": "Womensworld — Professional Makeup Artist in Barcelona | Johana Osorio",
+      "description": "Professional makeup artist in Barcelona. Specialist in bridal, fashion and editorial makeup. Miss Global Spain's makeup artist."
+    },
+    "portfolio": {
+      "title": "Portfolio — Womensworld | Professional Makeup Work",
+      "description": "Discover Johana Osorio's work: bridal, editorial, fashion and hotel makeup in Barcelona."
+    },
+    "services": {
+      "title": "Services — Womensworld | Professional Makeup at Your Doorstep",
+      "description": "Professional makeup services in Barcelona: bridal, photo shoots, hotels and LED facial mask."
+    },
+    "about": {
+      "title": "About Me — Johana Osorio | Professional Makeup Artist Barcelona",
+      "description": "Meet Johana Osorio, Colombian stylist based in Barcelona. Miss Global Spain's makeup artist, featured in GEZNO Magazine."
+    },
+    "contact": {
+      "title": "Contact — Womensworld | Book Your Makeup Appointment",
+      "description": "Contact Johana Osorio to book your makeup appointment in Barcelona. WhatsApp, email or contact form."
+    },
+    "booking": {
+      "title": "Book Appointment — Womensworld | Professional Makeup Barcelona",
+      "description": "Book your professional makeup appointment with Johana Osorio. Check availability and choose the perfect date."
+    }
+  },
+  "cookie": {
+    "title": "Cookies",
+    "description": "We use cookies to improve your experience.",
+    "acceptAll": "Accept all",
+    "onlyNecessary": "Necessary only",
+    "configure": "Configure"
+  }
+}

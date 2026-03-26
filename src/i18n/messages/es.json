@@ -1,0 +1,167 @@
+{
+  "nav": {
+    "portfolio": "Portfolio",
+    "services": "Servicios",
+    "about": "Sobre mí",
+    "luluNina": "Lulú Nina",
+    "press": "Prensa",
+    "professionals": "Para profesionales",
+    "contact": "Contacto",
+    "booking": "Reservar"
+  },
+  "home": {
+    "hero": {
+      "title": "Maquillaje que cuenta historias",
+      "subtitle": "Maquillaje profesional a domicilio en Barcelona",
+      "cta": "Reserva tu cita"
+    },
+    "services": {
+      "title": "Servicios",
+      "subtitle": "Cada rostro es un lienzo único"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "viewAll": "Ver todo el portfolio"
+    },
+    "testimonials": {
+      "title": "Lo que dicen mis clientas"
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "subtitle": "Una selección de mis trabajos más recientes",
+    "filter": {
+      "all": "Todos",
+      "bridal": "Novias",
+      "editorial": "Editorial",
+      "fashion": "Moda",
+      "hotel": "Hoteles"
+    },
+    "images": "{count, plural, one {# imagen} other {# imágenes}}",
+    "client": "Cliente",
+    "photographer": "Fotógrafo"
+  },
+  "services": {
+    "title": "Servicios",
+    "subtitle": "Maquillaje profesional para cada ocasión",
+    "bridal": {
+      "title": "Novias",
+      "subtitle": "Tu día perfecto merece un maquillaje perfecto"
+    },
+    "photography": {
+      "title": "Fotografía y Moda",
+      "subtitle": "Maquillaje profesional para sesiones y editoriales"
+    },
+    "hotel": {
+      "title": "Hoteles a Domicilio",
+      "subtitle": "Servicios de belleza donde tú estés"
+    },
+    "led": {
+      "title": "Máscara LED Facial",
+      "subtitle": "Tratamiento de cortesía para tu piel"
+    },
+    "includes": "Incluye",
+    "priceFrom": "Desde {price}"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "subtitle": "La historia detrás de Womensworld"
+  },
+  "luluNina": {
+    "title": "Lulú Nina",
+    "subtitle": "Mi compañera de aventuras y co-modelo"
+  },
+  "press": {
+    "title": "Prensa y Medios",
+    "subtitle": "Apariciones y colaboraciones destacadas"
+  },
+  "professionals": {
+    "title": "Para Profesionales",
+    "subtitle": "Colabora conmigo en tu próximo proyecto",
+    "downloadKit": "Descargar kit de prensa"
+  },
+  "booking": {
+    "title": "Reservar Cita",
+    "subtitle": "Selecciona el servicio y la fecha que prefieras"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Estoy encantada de ayudarte",
+    "form": {
+      "name": "Nombre",
+      "email": "Email",
+      "phone": "Teléfono (opcional)",
+      "service": "Servicio que te interesa",
+      "serviceOptions": {
+        "bridal": "Maquillaje de novia",
+        "photography": "Sesión fotográfica",
+        "hotel": "Servicio a domicilio",
+        "led": "Máscara LED facial",
+        "other": "Otro"
+      },
+      "message": "Mensaje",
+      "consent": "He leído y acepto la",
+      "privacyPolicy": "Política de Privacidad",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando...",
+      "success": "¡Mensaje enviado! Te responderé lo antes posible.",
+      "error": "Ha ocurrido un error. Inténtalo de nuevo o escríbeme por WhatsApp."
+    },
+    "whatsapp": "Escríbeme por WhatsApp",
+    "whatsappMessage": "Hola Johana, me gustaría información sobre tus servicios de maquillaje."
+  },
+  "common": {
+    "readMore": "Leer más",
+    "bookNow": "Reservar ahora",
+    "viewMore": "Ver más",
+    "backToHome": "Volver al inicio",
+    "loading": "Cargando...",
+    "close": "Cerrar"
+  },
+  "footer": {
+    "copyright": "© {year} Womensworld by Johana Osorio",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "legal": "Aviso Legal"
+  },
+  "errors": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Introduce un email válido",
+    "notFound": "Página no encontrada",
+    "notFoundDescription": "La página que buscas no existe o ha sido movida.",
+    "generic": "Ha ocurrido un error inesperado"
+  },
+  "meta": {
+    "home": {
+      "title": "Womensworld — Maquillaje Profesional en Barcelona | Johana Osorio",
+      "description": "Maquilladora profesional a domicilio en Barcelona. Especialista en novias, moda y editorial. Maquilladora de Miss Global España."
+    },
+    "portfolio": {
+      "title": "Portfolio — Womensworld | Trabajos de Maquillaje Profesional",
+      "description": "Descubre los trabajos de Johana Osorio: maquillaje de novias, editorial, moda y hoteles en Barcelona."
+    },
+    "services": {
+      "title": "Servicios — Womensworld | Maquillaje Profesional a Domicilio",
+      "description": "Servicios de maquillaje profesional en Barcelona: novias, sesiones fotográficas, hoteles y máscara LED facial."
+    },
+    "about": {
+      "title": "Sobre Mí — Johana Osorio | Maquilladora Profesional Barcelona",
+      "description": "Conozca a Johana Osorio, estilista colombiana afincada en Barcelona. Maquilladora de Miss Global España y publicada en GEZNO Magazine."
+    },
+    "contact": {
+      "title": "Contacto — Womensworld | Reserva tu Cita de Maquillaje",
+      "description": "Contacta con Johana Osorio para reservar tu cita de maquillaje en Barcelona. WhatsApp, email o formulario de contacto."
+    },
+    "booking": {
+      "title": "Reservar Cita — Womensworld | Maquillaje Profesional Barcelona",
+      "description": "Reserva tu cita de maquillaje profesional con Johana Osorio. Consulta disponibilidad y elige la fecha perfecta."
+    }
+  },
+  "cookie": {
+    "title": "Cookies",
+    "description": "Usamos cookies para mejorar tu experiencia.",
+    "acceptAll": "Aceptar todas",
+    "onlyNecessary": "Solo necesarias",
+    "configure": "Configurar"
+  }
+}
