@@ -25,7 +25,9 @@
       "viewAll": "Ver todo el portfolio"
     },
     "testimonials": {
-      "title": "Lo que dicen mis clientas"
+      "title": "Lo que dicen mis clientas",
+      "placeholder": "Una experiencia increíble. Johana tiene un talento único para realzar la belleza natural.",
+      "placeholderAuthor": "Cliente satisfecha"
     },
     "cta": {
       "title": "\u00bfLista para brillar?",

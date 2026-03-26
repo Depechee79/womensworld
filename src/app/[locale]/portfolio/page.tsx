@@ -1,9 +1,14 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { SITE } from '@/lib/constants'
+
+import { sanityFetch } from '@sanity/lib/fetch'
+import { PORTFOLIO_LIST } from '@sanity/lib/queries'
+
+import type { PortfolioItem, PortfolioCategory } from '@/types'
 
 interface PortfolioPageProps {
   params: Promise<{ locale: string }>
@@ -34,10 +39,19 @@ export async function generateMetadata({ params }: PortfolioPageProps): Promise<
   }
 }
 
-const FILTER_KEYS = ['all', 'bridal', 'editorial', 'fashion', 'hotel'] as const
+const FILTER_KEYS: ReadonlyArray<'all' | PortfolioCategory> = ['all', 'bridal', 'editorial', 'fashion', 'hotel']
 
-export default function PortfolioPage() {
-  const t = useTranslations('portfolio')
+export default async function PortfolioPage({ params }: PortfolioPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'portfolio' })
+
+  const items = await sanityFetch<PortfolioItem[]>({
+    query: PORTFOLIO_LIST,
+    params: { lang: locale },
+    tags: ['portfolio'],
+  })
+
+  const hasItems = items.length > 0
 
   return (
     <main>
@@ -81,17 +95,45 @@ export default function PortfolioPage() {
       {/* Portfolio grid */}
       <section className="px-6 pb-24" aria-label={t('title')}>
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <ScrollReveal key={i} delay={i * 100}>
-              <article className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-surface">
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-                  <span className="text-sm font-medium text-white/80">
-                    {t(`filter.${FILTER_KEYS[(i % 4) + 1]}`)}
-                  </span>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+          {hasItems ? (
+            items.map((item, i) => {
+              const firstImage = item.images?.[0]
+              return (
+                <ScrollReveal key={item.slug} delay={i * 100}>
+                  <article className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-surface">
+                    {firstImage ? (
+                      <Image
+                        src={firstImage.url}
+                        alt={firstImage.alt}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        placeholder={firstImage.lqip ? 'blur' : 'empty'}
+                        blurDataURL={firstImage.lqip ?? undefined}
+                      />
+                    ) : null}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6">
+                      <span className="text-sm font-medium text-white/80">
+                        {t(`filter.${item.category}`)}
+                      </span>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              )
+            })
+          ) : (
+            Array.from({ length: 6 }).map((_, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <article className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-surface">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6">
+                    <span className="text-sm font-medium text-white/80">
+                      {t(`filter.${FILTER_KEYS[(i % 4) + 1]}`)}
+                    </span>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))
+          )}
         </div>
       </section>
     </main>

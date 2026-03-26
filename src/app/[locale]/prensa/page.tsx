@@ -1,9 +1,14 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { SITE } from '@/lib/constants'
+
+import { sanityFetch } from '@sanity/lib/fetch'
+import { PRESS_LIST } from '@sanity/lib/queries'
+
+import type { PressItemData } from '@/types'
 
 interface PressPageProps {
   params: Promise<{ locale: string }>
@@ -34,10 +39,19 @@ export async function generateMetadata({ params }: PressPageProps): Promise<Meta
   }
 }
 
-const PRESS_ITEMS = ['gezno', 'gx', 'missGlobal'] as const
+const FALLBACK_PRESS = ['gezno', 'gx', 'missGlobal'] as const
 
-export default function PressPage() {
-  const t = useTranslations('press')
+export default async function PressPage({ params }: PressPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'press' })
+
+  const pressItems = await sanityFetch<PressItemData[]>({
+    query: PRESS_LIST,
+    params: { lang: locale },
+    tags: ['press'],
+  })
+
+  const hasItems = pressItems.length > 0
 
   return (
     <main>
@@ -61,21 +75,66 @@ export default function PressPage() {
       {/* Press items grid */}
       <section className="px-6 pb-24" aria-label={t('title')}>
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">
-          {PRESS_ITEMS.map((key, i) => (
-            <ScrollReveal key={key} delay={i * 120}>
-              <article className="overflow-hidden rounded-sm bg-surface">
-                <div className="aspect-[4/3] bg-surface" />
-                <div className="p-6">
-                  <h2 className="font-display text-xl text-heading">
-                    {t(`${key}.name`)}
-                  </h2>
-                  <p className="mt-2 text-sm text-muted">
-                    {t(`${key}.description`)}
-                  </p>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+          {hasItems ? (
+            pressItems.map((item, i) => {
+              const content = (
+                <article className="overflow-hidden rounded-sm bg-surface">
+                  <div className="relative aspect-[4/3] bg-surface">
+                    {item.image ? (
+                      <Image
+                        src={item.image.url}
+                        alt={item.image.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 767px) 100vw, 33vw"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="p-6">
+                    <h2 className="font-display text-xl text-heading">
+                      {item.publication}
+                    </h2>
+                    <p className="mt-1 text-sm font-medium text-primary">
+                      {item.title}
+                    </p>
+                    {item.description ? (
+                      <p className="mt-2 text-sm text-muted">
+                        {item.description}
+                      </p>
+                    ) : null}
+                  </div>
+                </article>
+              )
+
+              return (
+                <ScrollReveal key={`${item.publication}-${i}`} delay={i * 120}>
+                  {item.url ? (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {content}
+                    </a>
+                  ) : (
+                    content
+                  )}
+                </ScrollReveal>
+              )
+            })
+          ) : (
+            FALLBACK_PRESS.map((key, i) => (
+              <ScrollReveal key={key} delay={i * 120}>
+                <article className="overflow-hidden rounded-sm bg-surface">
+                  <div className="aspect-[4/3] bg-surface" />
+                  <div className="p-6">
+                    <h2 className="font-display text-xl text-heading">
+                      {t(`${key}.name`)}
+                    </h2>
+                    <p className="mt-2 text-sm text-muted">
+                      {t(`${key}.description`)}
+                    </p>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))
+          )}
         </div>
       </section>
     </main>

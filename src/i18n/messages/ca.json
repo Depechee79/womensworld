@@ -25,7 +25,9 @@
       "viewAll": "Veure tot el portfoli"
     },
     "testimonials": {
-      "title": "Què diuen les meves clientes"
+      "title": "Què diuen les meves clientes",
+      "placeholder": "Una experiència increïble. Johana té un talent únic per realçar la bellesa natural.",
+      "placeholderAuthor": "Clienta satisfeta"
     },
     "cta": {
       "title": "Preparada per brillar?",

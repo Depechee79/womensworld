@@ -1,11 +1,26 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
-export async function PortfolioPreview() {
+import type { PortfolioItem } from '@/types'
+
+interface PortfolioPreviewProps {
+  items: PortfolioItem[]
+}
+
+const GRID_CONFIG = [
+  { className: 'lg:col-span-7 lg:row-span-2', aspect: 'aspect-[3/4]', delay: 0, sizes: '(max-width: 1023px) 100vw, 58vw' },
+  { className: 'lg:col-span-5', aspect: 'aspect-[4/3]', delay: 100, sizes: '(max-width: 1023px) 100vw, 42vw' },
+  { className: 'lg:col-span-5', aspect: 'aspect-square', delay: 200, sizes: '(max-width: 1023px) 100vw, 42vw' },
+] as const
+
+export async function PortfolioPreview({ items }: PortfolioPreviewProps) {
   const t = await getTranslations('home.portfolio')
+
+  const hasItems = items.length > 0
 
   return (
     <section aria-label={t('title')} className="py-24 lg:py-32">
@@ -18,41 +33,37 @@ export async function PortfolioPreview() {
 
         {/* Asymmetric editorial grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
-          {/* Large image — spans 2 rows on desktop */}
-          <ScrollReveal className="lg:col-span-7 lg:row-span-2">
-            <div
-              className={cn(
-                'aspect-[3/4] w-full overflow-hidden',
-                'bg-gradient-to-br from-brand-ivory to-brand-sand'
-              )}
-              role="img"
-              aria-label={t('title')}
-            />
-          </ScrollReveal>
+          {GRID_CONFIG.map((cell, i) => {
+            const item = hasItems ? items[i] : undefined
+            const firstImage = item?.images?.[0]
 
-          {/* Top-right smaller image */}
-          <ScrollReveal className="lg:col-span-5" delay={100}>
-            <div
-              className={cn(
-                'aspect-[4/3] w-full overflow-hidden',
-                'bg-gradient-to-tr from-brand-ivory via-brand-sand/60 to-brand-ivory'
-              )}
-              role="img"
-              aria-label={t('title')}
-            />
-          </ScrollReveal>
-
-          {/* Bottom-right smaller image */}
-          <ScrollReveal className="lg:col-span-5" delay={200}>
-            <div
-              className={cn(
-                'aspect-square w-full overflow-hidden',
-                'bg-gradient-to-bl from-brand-sand/80 to-brand-ivory'
-              )}
-              role="img"
-              aria-label={t('title')}
-            />
-          </ScrollReveal>
+            return (
+              <ScrollReveal key={i} className={cell.className} delay={cell.delay}>
+                <div
+                  className={cn(
+                    cell.aspect,
+                    'relative w-full overflow-hidden',
+                    !firstImage && 'bg-gradient-to-br from-brand-ivory to-brand-sand'
+                  )}
+                >
+                  {firstImage ? (
+                    <Image
+                      src={firstImage.url}
+                      alt={firstImage.alt}
+                      fill
+                      className="object-cover"
+                      sizes={cell.sizes}
+                      placeholder={firstImage.lqip ? 'blur' : 'empty'}
+                      blurDataURL={firstImage.lqip ?? undefined}
+                      priority={i === 0}
+                    />
+                  ) : (
+                    <span role="img" aria-label={t('title')} className="block h-full w-full" />
+                  )}
+                </div>
+              </ScrollReveal>
+            )
+          })}
         </div>
 
         {/* View all link */}

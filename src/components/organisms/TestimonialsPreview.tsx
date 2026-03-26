@@ -2,8 +2,16 @@ import { getTranslations } from 'next-intl/server'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 
-export async function TestimonialsPreview() {
+import type { TestimonialItem } from '@/types'
+
+interface TestimonialsPreviewProps {
+  items: TestimonialItem[]
+}
+
+export async function TestimonialsPreview({ items }: TestimonialsPreviewProps) {
   const t = await getTranslations('home.testimonials')
+
+  const testimonial = items[0]
 
   return (
     <section aria-label={t('title')} className="py-24 lg:py-32">
@@ -24,15 +32,14 @@ export async function TestimonialsPreview() {
               {'\u201C'}
             </span>
 
-            {/* Quote text — placeholder until Sanity content is available */}
             <p className="mt-4 font-display text-heading italic tracking-tight text-heading">
-              Una experiencia incre\u00edble. Johana tiene un talento \u00fanico
-              para realzar la belleza natural.
+              {testimonial ? testimonial.text : t('placeholder')}
             </p>
 
-            {/* Author — placeholder */}
             <footer className="mt-6 text-small text-muted">
-              {'\u2014 Cliente satisfecha'}
+              {testimonial
+                ? `\u2014 ${testimonial.name}${testimonial.serviceType ? ` \u00B7 ${testimonial.serviceType}` : ''}`
+                : `\u2014 ${t('placeholderAuthor')}`}
             </footer>
           </blockquote>
         </ScrollReveal>

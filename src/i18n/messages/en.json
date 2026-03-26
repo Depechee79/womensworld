@@ -25,7 +25,9 @@
       "viewAll": "View full portfolio"
     },
     "testimonials": {
-      "title": "What my clients say"
+      "title": "What my clients say",
+      "placeholder": "An incredible experience. Johana has a unique talent for enhancing natural beauty.",
+      "placeholderAuthor": "Satisfied client"
     },
     "cta": {
       "title": "Ready to shine?",

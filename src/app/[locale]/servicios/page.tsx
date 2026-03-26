@@ -1,10 +1,15 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { Link } from '@/i18n/navigation'
 import { SITE } from '@/lib/constants'
+
+import { sanityFetch } from '@sanity/lib/fetch'
+import { SERVICES_LIST } from '@sanity/lib/queries'
+
+import type { ServiceItem } from '@/types'
 
 interface ServicesPageProps {
   params: Promise<{ locale: string }>
@@ -35,16 +40,33 @@ export async function generateMetadata({ params }: ServicesPageProps): Promise<M
   }
 }
 
-const SERVICES = [
+type ServiceRoute = '/servicios/novias' | '/servicios/fotografia' | '/servicios/hoteles' | '/servicios/led-facial'
+
+const SERVICE_ROUTES: Record<string, ServiceRoute> = {
+  bridal: '/servicios/novias',
+  photography: '/servicios/fotografia',
+  hotel: '/servicios/hoteles',
+  led: '/servicios/led-facial',
+}
+
+const FALLBACK_SERVICES: ReadonlyArray<{ key: string; href: ServiceRoute }> = [
   { key: 'bridal', href: '/servicios/novias' },
   { key: 'photography', href: '/servicios/fotografia' },
   { key: 'hotel', href: '/servicios/hoteles' },
   { key: 'led', href: '/servicios/led-facial' },
-] as const
+]
 
-export default function ServicesPage() {
-  const t = useTranslations('services')
-  const tCommon = useTranslations('common')
+export default async function ServicesPage({ params }: ServicesPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'services' })
+
+  const services = await sanityFetch<ServiceItem[]>({
+    query: SERVICES_LIST,
+    params: { lang: locale },
+    tags: ['services'],
+  })
+
+  const hasServices = services.length > 0
 
   return (
     <main>
@@ -68,27 +90,68 @@ export default function ServicesPage() {
       {/* Services grid */}
       <section className="px-6 pb-24" aria-label={t('title')}>
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
-          {SERVICES.map(({ key, href }, i) => (
-            <ScrollReveal key={key} delay={i * 100}>
-              <article className="group overflow-hidden rounded-sm bg-surface">
-                <div className="aspect-[4/3] bg-surface" />
-                <div className="p-6">
-                  <h2 className="font-display text-2xl text-heading">
-                    {t(`${key}.title`)}
-                  </h2>
-                  <p className="mt-2 text-muted">
-                    {t(`${key}.subtitle`)}
-                  </p>
-                  <Link
-                    href={href}
-                    className="mt-4 inline-block text-sm font-medium text-primary transition-colors hover:text-primary-hover"
-                  >
-                    {t('viewMore')}
-                  </Link>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+          {hasServices ? (
+            services.map((service, i) => {
+              const href = SERVICE_ROUTES[service.type] ?? '/servicios/novias'
+              return (
+                <ScrollReveal key={service.slug} delay={i * 100}>
+                  <article className="group overflow-hidden rounded-sm bg-surface">
+                    <div className="relative aspect-[4/3] bg-surface">
+                      {service.image ? (
+                        <Image
+                          src={service.image.url}
+                          alt={service.image.alt}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 767px) 100vw, 50vw"
+                          placeholder={service.image.lqip ? 'blur' : 'empty'}
+                          blurDataURL={service.image.lqip ?? undefined}
+                        />
+                      ) : null}
+                    </div>
+                    <div className="p-6">
+                      <h2 className="font-display text-2xl text-heading">
+                        {service.title}
+                      </h2>
+                      {service.priceFrom != null ? (
+                        <p className="mt-1 text-sm text-muted">
+                          {t('priceFrom', { price: `${service.priceFrom}\u00A0\u20AC` })}
+                        </p>
+                      ) : null}
+                      <Link
+                        href={href}
+                        className="mt-4 inline-block text-sm font-medium text-primary transition-colors hover:text-primary-hover"
+                      >
+                        {t('viewMore')}
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              )
+            })
+          ) : (
+            FALLBACK_SERVICES.map(({ key, href }, i) => (
+              <ScrollReveal key={key} delay={i * 100}>
+                <article className="group overflow-hidden rounded-sm bg-surface">
+                  <div className="aspect-[4/3] bg-surface" />
+                  <div className="p-6">
+                    <h2 className="font-display text-2xl text-heading">
+                      {t(`${key}.title`)}
+                    </h2>
+                    <p className="mt-2 text-muted">
+                      {t(`${key}.subtitle`)}
+                    </p>
+                    <Link
+                      href={href}
+                      className="mt-4 inline-block text-sm font-medium text-primary transition-colors hover:text-primary-hover"
+                    >
+                      {t('viewMore')}
+                    </Link>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))
+          )}
         </div>
       </section>
     </main>

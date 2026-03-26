@@ -1,9 +1,14 @@
+import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { SITE } from '@/lib/constants'
+
+import { sanityFetch } from '@sanity/lib/fetch'
+import { LULU_NINA } from '@sanity/lib/queries'
+
+import type { LuluNinaData } from '@/types'
 
 interface LuluNinaPageProps {
   params: Promise<{ locale: string }>
@@ -34,10 +39,30 @@ export async function generateMetadata({ params }: LuluNinaPageProps): Promise<M
   }
 }
 
-const APPEARANCES_COUNT = 4
+const FALLBACK_APPEARANCES_COUNT = 4
 
-export default function LuluNinaPage() {
-  const t = useTranslations('luluNina')
+function extractPlainText(blocks?: Array<{ _type: string; children: Array<{ text: string }> }>): string {
+  if (!blocks || blocks.length === 0) return ''
+  return blocks
+    .filter((block) => block._type === 'block')
+    .map((block) => block.children.map((child) => child.text).join(''))
+    .join('\n\n')
+}
+
+export default async function LuluNinaPage({ params }: LuluNinaPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'luluNina' })
+
+  const luluData = await sanityFetch<LuluNinaData | null>({
+    query: LULU_NINA,
+    params: { lang: locale },
+    tags: ['lulu'],
+  })
+
+  const hasData = luluData !== null
+  const bioText = hasData ? extractPlainText(luluData.bio) : ''
+  const photos = hasData ? (luluData.photos ?? []) : []
+  const appearances = hasData ? (luluData.appearances ?? []) : []
 
   return (
     <main>
@@ -58,14 +83,44 @@ export default function LuluNinaPage() {
         </ScrollReveal>
       </section>
 
-      {/* Photo grid placeholder */}
+      {/* Photo grid */}
       <section className="px-6 pb-16" aria-label={t('title')}>
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <ScrollReveal key={i} delay={i * 80}>
-              <div className={`rounded-sm bg-surface ${i === 0 ? 'col-span-2 aspect-[4/3] md:col-span-1 md:aspect-square' : 'aspect-square'}`} />
-            </ScrollReveal>
-          ))}
+          {photos.length > 0 ? (
+            photos.slice(0, 6).map((photo, i) => (
+              <ScrollReveal key={`photo-${i}`} delay={i * 80}>
+                <div
+                  className={`relative rounded-sm overflow-hidden ${
+                    i === 0
+                      ? 'col-span-2 aspect-[4/3] md:col-span-1 md:aspect-square'
+                      : 'aspect-square'
+                  }`}
+                >
+                  <Image
+                    src={photo.url}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 767px) 50vw, 33vw"
+                    placeholder={photo.lqip ? 'blur' : 'empty'}
+                    blurDataURL={photo.lqip ?? undefined}
+                  />
+                </div>
+              </ScrollReveal>
+            ))
+          ) : (
+            Array.from({ length: 6 }).map((_, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <div
+                  className={`rounded-sm bg-surface ${
+                    i === 0
+                      ? 'col-span-2 aspect-[4/3] md:col-span-1 md:aspect-square'
+                      : 'aspect-square'
+                  }`}
+                />
+              </ScrollReveal>
+            ))
+          )}
         </div>
       </section>
 
@@ -74,7 +129,7 @@ export default function LuluNinaPage() {
         <ScrollReveal>
           <div className="mx-auto max-w-3xl">
             <p className="text-body-fluid leading-relaxed text-muted">
-              {t('bio')}
+              {bioText || t('bio')}
             </p>
           </div>
         </ScrollReveal>
@@ -89,14 +144,40 @@ export default function LuluNinaPage() {
             </h2>
           </ScrollReveal>
           <ul className="mt-6 space-y-3">
-            {Array.from({ length: APPEARANCES_COUNT }).map((_, i) => (
-              <ScrollReveal key={i} delay={(i + 1) * 80}>
-                <li className="flex items-start gap-3 text-muted">
-                  <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  {t(`appearance${i + 1}`)}
-                </li>
-              </ScrollReveal>
-            ))}
+            {appearances.length > 0 ? (
+              appearances.map((appearance, i) => (
+                <ScrollReveal key={`appearance-${i}`} delay={(i + 1) * 80}>
+                  <li className="flex items-start gap-3 text-muted">
+                    <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    {appearance.url ? (
+                      <a
+                        href={appearance.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-primary"
+                      >
+                        {appearance.title}
+                        {appearance.publication ? ` \u2014 ${appearance.publication}` : ''}
+                      </a>
+                    ) : (
+                      <span>
+                        {appearance.title}
+                        {appearance.publication ? ` \u2014 ${appearance.publication}` : ''}
+                      </span>
+                    )}
+                  </li>
+                </ScrollReveal>
+              ))
+            ) : (
+              Array.from({ length: FALLBACK_APPEARANCES_COUNT }).map((_, i) => (
+                <ScrollReveal key={i} delay={(i + 1) * 80}>
+                  <li className="flex items-start gap-3 text-muted">
+                    <span className="mt-1.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    {t(`appearance${i + 1}`)}
+                  </li>
+                </ScrollReveal>
+              ))
+            )}
           </ul>
         </div>
       </section>
