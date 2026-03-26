@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { Nav } from '@/components/molecules/Nav'
+import { Footer } from '@/components/molecules/Footer'
+import { CookieBanner } from '@/components/molecules/CookieBanner'
+import { WhatsAppCTA } from '@/components/molecules/WhatsAppCTA'
 import { LenisProvider } from '@/components/providers/LenisProvider'
 import { CookieConsentProvider } from '@/components/providers/CookieConsentProvider'
 import { AnalyticsProvider } from '@/components/providers/AnalyticsProvider'
@@ -32,7 +36,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           >
             Saltar al contenido principal
           </a>
+          <Nav />
           <main id="main">{children}</main>
+          <Footer />
+          <WhatsAppCTA />
+          <CookieBanner />
           <AnalyticsProvider />
         </LenisProvider>
       </CookieConsentProvider>
