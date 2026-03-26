@@ -10,3 +10,12 @@ export interface SanityImage {
 
 export type ServiceType = 'bridal' | 'photography' | 'hotel' | 'led'
 export type PortfolioCategory = 'bridal' | 'editorial' | 'fashion' | 'hotel'
+
+export type {
+  PortfolioItem,
+  ServiceItem,
+  TestimonialItem,
+  PressItemData,
+  SiteSettingsData,
+  LuluNinaData,
+} from './sanity'
