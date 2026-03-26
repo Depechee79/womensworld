@@ -7,17 +7,15 @@
 
 | Fase | Estado | Descripcion |
 |------|--------|-------------|
-| **Fase 0** | ✅ Completada | Infraestructura: git, .claude/, docs |
-| **Fase 1** | 🔲 Pendiente | Next.js + dependencias + estructura |
-| **Fase 2** | 🔲 Pendiente | Design system + tokens + componentes base |
-| **Fase 3** | 🔲 Pendiente | Sanity CMS: schemas + studio + contenido seed |
-| **Fase 4** | 🔲 Pendiente | Paginas completas: Home, Portfolio, Servicios, etc. |
-| **Fase 5** | 🔲 Pendiente | Funcionalidades: contacto, WhatsApp, Cal.com |
-| **Fase 6** | 🔲 Pendiente | i18n: traducciones completas ES/EN/CA |
-| **Fase 7** | 🔲 Pendiente | SEO: metadata, schema markup, sitemap |
-| **Fase 8** | 🔲 Pendiente | Legal: RGPD, cookies, textos legales |
-| **Fase 9** | 🔲 Pendiente | Testing: E2E, Lighthouse, cross-browser |
-| **Fase 10** | 🔲 Pendiente | Deploy: Vercel, dominio, verificacion |
+| **Fase 0** | ✅ Completada | Documentacion: git, .claude/ (rules, skills, settings), 9 contratos, 3 refs |
+| **Fase 1** | ✅ Completada | Next.js 16 + Tailwind v4 tokens + next-intl 3 idiomas + providers + hooks |
+| **Fase 2** | ✅ Completada | Componentes: Nav, Footer, Button, Spinner, ScrollReveal, CookieBanner, WhatsApp |
+| **Fase 3** | ✅ Completada | Paginas: Home (Hero GSAP + 4 secciones), 15 rutas, ContactForm, i18n completo |
+| **Fase 4** | 🔲 Pendiente | Sanity CMS: schemas, studio, contenido seed, queries tipadas |
+| **Fase 5** | 🔲 Pendiente | Funcionalidades: API contacto (Resend), Cal.com embed, Schema JSON-LD |
+| **Fase 6** | 🔲 Pendiente | Refinamiento visual: acercar al estilo GSP (parallax, tipografia, spacing) |
+| **Fase 7** | 🔲 Pendiente | Testing: E2E Playwright, Lighthouse, cross-browser |
+| **Fase 8** | 🔲 Pendiente | Deploy: Vercel, dominio, verificacion produccion |
 
 ## Fases futuras (post-MVP)
 
@@ -32,22 +30,35 @@
 | **F-G** | 🔲 Futuro | Programa de referidos |
 | **F-H** | 🔲 Futuro | WhatsApp Business API |
 
+## Commits del proyecto
+
+| Hash | Mensaje | Sesion |
+|------|---------|--------|
+| `9d042a4` | feat: base documental completa del proyecto Womensworld | #1 |
+| `99d9bfe` | feat: Fase 1 completa — Next.js 16 + Tailwind v4 + next-intl + providers | #1 |
+| `313337d` | feat: Fase 2 — componentes base (Nav, Footer, atoms, CookieBanner, WhatsApp) | #1 |
+| `a0df77f` | feat: Fase 3 — paginas completas con animaciones GSAP y formulario contacto | #1 |
+
 ## Decisiones tomadas
 
 | Decision | Elegido | Descartado | Razon |
 |----------|---------|------------|-------|
+| Framework | Next.js 16.2.1 (latest) | Next.js 15 | 16 era la version estable al instalar |
+| React | 19.2.4 | — | Latest |
+| TypeScript | 6.0.2 strict | — | noUncheckedIndexedAccess habilitado |
 | Animaciones | GSAP + Lenis | Framer Motion | Redundante, +32KB innecesarios |
-| Text splitting | Splitting (MIT) | GSAP SplitText | SplitText requiere licencia pago |
-| Smooth scroll | Lenis (lenis) | @studio-freight/lenis | Package deprecado, migrado a lenis |
-| Heatmaps | Microsoft Clarity | Hotjar | Clarity gratis ilimitado, Hotjar free 35 sesiones/dia |
-| Reviews | Sanity (manual) | Google Places API | API tiene coste, manual da control visual total |
-| Instagram feed | Sanity (manual) | Instagram API | API restringida, manual mas fiable |
-| Reservas | Cal.com free tier | Custom con Google Calendar | Cal.com gratis, menos desarrollo, disponibilidad real |
+| Text splitting | Manual spans (Hero) | Splitting / GSAP SplitText | Mas simple para MVP, SplitText requiere licencia |
+| Smooth scroll | Lenis (lenis) | @studio-freight/lenis | Package deprecado |
+| Heatmaps | Microsoft Clarity | Hotjar | Clarity gratis ilimitado |
+| Reviews | Sanity (manual) | Google Places API | API tiene coste |
+| Instagram feed | Sanity (manual) | Instagram API | API restringida |
+| Reservas | Cal.com free tier | Custom Google Calendar | Menos desarrollo |
 | Maps | OpenStreetMap / estatico | Google Maps | Google Maps requiere billing |
-| Font display | Cormorant Garamond | Playfair Display | Mas elegante, menos sobreusada |
-| Font body | Outfit | Inter | Mas moderna, mejor contraste con serif |
-| Cookie consent | Custom componente | CookieBot / OneTrust | Gratis, control total, lightweight |
-| Carousel | embla-carousel | Swiper | Mas ligero (~6KB vs ~40KB), mejor API |
+| Font display | Cormorant Garamond | Playfair Display | Mas elegante |
+| Font body | Outfit | Inter | Mejor contraste con serif |
+| Cookie consent | Custom componente | CookieBot | Gratis, lightweight |
+| Carousel | embla-carousel | Swiper | 6KB vs 40KB |
+| Formulario | react-hook-form + zod | Formik | Mas ligero, mejor DX |
 
 ## Dependencias del proyecto
 
@@ -64,10 +75,19 @@
 - [ ] Logo (se puede disenar despues)
 - [ ] Fotos personales de Johana
 
+## Feedback de Aitor (sesion #1)
+- El sitio se ha desviado del estilo de referencia (gsproductions.co.za / styleWeb.md)
+- Falta: parallax real en imagenes, tipografia fluida tipo GSP, spacing cinematografico
+- Necesita refinamiento visual para acercarse al nivel Awwwards de la referencia
+- Las fotos placeholder hacen imposible juzgar la calidad visual final
+
 ## Notas de sesion
 
-### Sesion #1 (26 marzo 2026)
-- Revision completa del briefing y prompt
-- Hallazgos criticos: 3 librerias animacion (reducido a 2), Lenis deprecado, fotos WhatsApp, scope enorme
-- Decisiones de stack: GSAP+Lenis (sin Framer Motion), Splitting, Clarity, Cal.com free
-- Creada base documental completa: CLAUDE.md, 4 rules, 4 skills, 9 contratos, 3 referencias
+### Sesion #1 — Setup completo (26 marzo 2026)
+- Revision briefing + prompt: 16 hallazgos criticos (3 librerias animacion, Lenis deprecado, fotos WhatsApp, scope enorme, etc.)
+- Fase 0: 9 contratos + 4 rules + 4 skills + CLAUDE.md
+- Fase 1: Next.js 16 + Tailwind v4 @theme tokens + next-intl routing traducido + 3 providers + 3 hooks
+- Fase 2: 4 atoms + 4 molecules (Nav mix-blend-mode, Footer, CookieBanner RGPD, WhatsApp CTA)
+- Fase 3: Hero GSAP (text reveal stagger) + 4 home sections + 15 paginas rutas + ContactForm
+- Build: 17 rutas, 52 paginas (3 idiomas), 0 errores TypeScript
+- 4 commits, ~12.000 lineas de codigo
