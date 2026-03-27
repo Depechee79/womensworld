@@ -48,12 +48,23 @@ export function ContactForm() {
     },
   })
 
-  async function onSubmit(_data: ContactFormValues) {
+  async function onSubmit(data: ContactFormValues) {
     try {
-      // Placeholder: API route not yet implemented
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 1000)
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          phone: data.phone || undefined,
+          service: data.service || undefined,
+          message: data.message,
+        }),
       })
+
+      if (!response.ok) {
+        throw new Error('Failed to send')
+      }
 
       toast.success(t('success'))
       reset()
