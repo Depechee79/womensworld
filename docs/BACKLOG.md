@@ -14,8 +14,8 @@
 | **Fase 4** | ✅ Completada | Sanity CMS: 6 schemas, studio /studio, 28 fotos seed, queries GROQ, ISR webhook |
 | **Fase 5** | ✅ Completada | Funcionalidades: API contacto (Resend), Cal.com embed, Schema JSON-LD |
 | **Fase 6** | ✅ Completada | Refinamiento visual: ParallaxImage, ClipReveal, TextReveal, spacing GSP |
-| **Fase 7** | 🔲 Pendiente | Testing: E2E Playwright, Lighthouse, cross-browser |
-| **Fase 8** | 🔲 Pendiente | Deploy: Vercel, dominio, verificacion produccion |
+| **Fase 7** | ✅ Completada | Testing: 87 tests E2E Playwright (smoke, nav, home, portfolio, servicios, contacto, RGPD, SEO, a11y) |
+| **Fase 8** | 🔄 En progreso | Deploy: GitHub remote conectado, pendiente push + Vercel import |
 
 ## Fases futuras (post-MVP)
 
