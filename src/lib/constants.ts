@@ -33,5 +33,5 @@ export const SITE = {
   instagram: 'https://instagram.com/Womensworld.bcn',
   instagramHandle: '@Womensworld.bcn',
   city: 'Barcelona',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://womensworld.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://womensworld-red.vercel.app',
 } as const

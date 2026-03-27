@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { resend, buildContactEmail } from '@/lib/resend'
+import { getResend, buildContactEmail } from '@/lib/resend'
 
 const contactSchema = z.object({
   name: z.string().min(1).max(100),
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     const toEmail = process.env.CONTACT_EMAIL_TO ?? 'Elpoderfemenino29@gmail.com'
 
-    const { error } = await resend.emails.send({
+    const { error } = await getResend().emails.send({
       from: 'Womensworld <noreply@resend.dev>',
       to: [toEmail],
       replyTo: data.email,
