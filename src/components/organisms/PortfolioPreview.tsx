@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 
-import { ScrollReveal } from '@/components/atoms/ScrollReveal'
+import { ClipReveal } from '@/components/atoms/ClipReveal'
+import { ParallaxImage } from '@/components/atoms/ParallaxImage'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
@@ -13,8 +13,8 @@ interface PortfolioPreviewProps {
 
 const GRID_CONFIG = [
   { className: 'lg:col-span-7 lg:row-span-2', aspect: 'aspect-[3/4]', delay: 0, sizes: '(max-width: 1023px) 100vw, 58vw' },
-  { className: 'lg:col-span-5', aspect: 'aspect-[4/3]', delay: 100, sizes: '(max-width: 1023px) 100vw, 42vw' },
-  { className: 'lg:col-span-5', aspect: 'aspect-square', delay: 200, sizes: '(max-width: 1023px) 100vw, 42vw' },
+  { className: 'lg:col-span-5', aspect: 'aspect-[4/3]', delay: 0.15, sizes: '(max-width: 1023px) 100vw, 42vw' },
+  { className: 'lg:col-span-5', aspect: 'aspect-square', delay: 0.3, sizes: '(max-width: 1023px) 100vw, 42vw' },
 ] as const
 
 export async function PortfolioPreview({ items }: PortfolioPreviewProps) {
@@ -23,13 +23,13 @@ export async function PortfolioPreview({ items }: PortfolioPreviewProps) {
   const hasItems = items.length > 0
 
   return (
-    <section aria-label={t('title')} className="py-24 lg:py-32">
+    <section aria-label={t('title')} className="py-32 lg:py-48">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-16">
-        <ScrollReveal>
+        <ClipReveal>
           <h2 className="mb-16 font-display text-display tracking-tight text-heading">
             {t('title')}
           </h2>
-        </ScrollReveal>
+        </ClipReveal>
 
         {/* Asymmetric editorial grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
@@ -38,36 +38,35 @@ export async function PortfolioPreview({ items }: PortfolioPreviewProps) {
             const firstImage = item?.images?.[0]
 
             return (
-              <ScrollReveal key={i} className={cell.className} delay={cell.delay}>
-                <div
-                  className={cn(
-                    cell.aspect,
-                    'relative w-full overflow-hidden',
-                    !firstImage && 'bg-gradient-to-br from-brand-ivory to-brand-sand'
-                  )}
-                >
-                  {firstImage ? (
-                    <Image
-                      src={firstImage.url}
-                      alt={firstImage.alt}
-                      fill
-                      className="object-cover"
-                      sizes={cell.sizes}
-                      placeholder={firstImage.lqip ? 'blur' : 'empty'}
-                      blurDataURL={firstImage.lqip ?? undefined}
-                      priority={i === 0}
-                    />
-                  ) : (
+              <ClipReveal key={i} className={cell.className} delay={cell.delay}>
+                {firstImage ? (
+                  <ParallaxImage
+                    src={firstImage.url}
+                    alt={firstImage.alt}
+                    sizes={cell.sizes}
+                    blurDataURL={firstImage.lqip ?? undefined}
+                    aspectRatio={cell.aspect}
+                    intensity={0.15}
+                    priority={i === 0}
+                  />
+                ) : (
+                  <div
+                    className={cn(
+                      cell.aspect,
+                      'relative w-full overflow-hidden',
+                      'bg-gradient-to-br from-brand-ivory to-brand-sand'
+                    )}
+                  >
                     <span role="img" aria-label={t('title')} className="block h-full w-full" />
-                  )}
-                </div>
-              </ScrollReveal>
+                  </div>
+                )}
+              </ClipReveal>
             )
           })}
         </div>
 
         {/* View all link */}
-        <ScrollReveal>
+        <ClipReveal>
           <div className="mt-12 text-center lg:text-right">
             <Link
               href="/portfolio"
@@ -82,7 +81,7 @@ export async function PortfolioPreview({ items }: PortfolioPreviewProps) {
               {t('viewAll')}
             </Link>
           </div>
-        </ScrollReveal>
+        </ClipReveal>
       </div>
     </section>
   )

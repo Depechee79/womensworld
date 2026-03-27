@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 
+import { LinkUnderline } from '@/components/atoms/LinkUnderline'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { SITE } from '@/lib/constants'
@@ -21,7 +22,7 @@ const LEGAL_LINKS = [
   { href: '/legal/aviso-legal' as const, labelKey: 'legal' as const },
 ] as const
 
-const linkStyles = cn(
+const internalLinkStyles = cn(
   'text-sm font-body',
   'bg-[linear-gradient(currentColor,currentColor)]',
   'bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat',
@@ -63,7 +64,7 @@ export async function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className={cn(linkStyles, 'text-brand-cream/90')}
+                    className={cn(internalLinkStyles, 'text-brand-cream/90')}
                   >
                     {tNav(labelKey)}
                   </Link>
@@ -76,31 +77,29 @@ export async function Footer() {
           <div>
             <ul className="flex flex-col gap-3">
               <li>
-                <a
+                <LinkUnderline
                   href={`tel:${SITE.phone}`}
-                  className={cn(linkStyles, 'text-brand-cream/90')}
+                  className="text-sm text-brand-cream/90"
                 >
                   {PHONE_FORMATTED}
-                </a>
+                </LinkUnderline>
               </li>
               <li>
-                <a
+                <LinkUnderline
                   href={`mailto:${SITE.email}`}
-                  className={cn(linkStyles, 'text-brand-cream/90')}
+                  className="text-sm text-brand-cream/90"
                 >
                   {SITE.email}
-                </a>
+                </LinkUnderline>
               </li>
               <li>
-                <a
+                <LinkUnderline
                   href={SITE.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Instagram ${SITE.instagramHandle}`}
-                  className={cn(linkStyles, 'text-brand-cream/90')}
+                  external
+                  className="text-sm text-brand-cream/90"
                 >
                   {SITE.instagramHandle}
-                </a>
+                </LinkUnderline>
               </li>
             </ul>
           </div>
@@ -112,7 +111,7 @@ export async function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className={cn(linkStyles, 'text-brand-cream/90')}
+                    className={cn(internalLinkStyles, 'text-brand-cream/90')}
                   >
                     {tFooter(labelKey)}
                   </Link>

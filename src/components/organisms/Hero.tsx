@@ -30,32 +30,34 @@ export function Hero() {
     const words = titleElement.querySelectorAll<HTMLSpanElement>('[data-word]')
 
     const ctx = gsap.context(() => {
-      // Title: word-by-word stagger fadeUp
+      // Title: word-by-word stagger fadeUp (cinematic GSP-style)
+      const wordCount = words.length
+      const titleDuration = 0.3 + wordCount * 0.08 + 1 // delay + stagger + duration
       gsap.from(words, {
-        y: 30,
+        y: 50,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.06,
-        ease: 'power2.out',
+        duration: 1,
+        stagger: 0.08,
+        ease: 'power3.out',
         delay: 0.3,
       })
 
       // Subtitle: simple fadeUp after title completes
       gsap.from(subtitleElement, {
-        y: 30,
+        y: 50,
         opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        delay: 1,
+        duration: 1,
+        ease: 'power3.out',
+        delay: titleDuration + 0.3,
       })
 
       // CTA: fadeUp after subtitle
       gsap.from(ctaElement, {
-        y: 30,
+        y: 50,
         opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        delay: 1.3,
+        duration: 1,
+        ease: 'power3.out',
+        delay: titleDuration + 0.6,
       })
     })
 
@@ -96,13 +98,13 @@ export function Hero() {
       {/* Subtitle */}
       <p
         ref={subtitleRef}
-        className="mt-6 max-w-xl text-[length:var(--text-subheading)] text-white/80"
+        className="mt-10 max-w-xl text-[length:var(--text-subheading)] text-white/80"
       >
         {t('hero.subtitle')}
       </p>
 
       {/* CTA */}
-      <div ref={ctaRef} className="mt-10">
+      <div ref={ctaRef} className="mt-14">
         <Button variant="primary" size="lg" asChild>
           <Link href="/reservas">{t('hero.cta')}</Link>
         </Button>

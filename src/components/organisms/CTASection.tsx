@@ -1,16 +1,16 @@
 import { getTranslations } from 'next-intl/server'
 
 import { Button } from '@/components/atoms/Button'
-import { ScrollReveal } from '@/components/atoms/ScrollReveal'
+import { ClipReveal } from '@/components/atoms/ClipReveal'
 import { Link } from '@/i18n/navigation'
 
 export async function CTASection() {
   const t = await getTranslations('home.cta')
 
   return (
-    <section aria-label={t('title')} className="bg-inverse py-24 lg:py-32">
+    <section aria-label={t('title')} className="bg-inverse py-32 lg:py-48">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-8">
-        <ScrollReveal>
+        <ClipReveal>
           <h2 className="font-display text-display tracking-tight text-brand-cream">
             {t('title')}
           </h2>
@@ -31,7 +31,7 @@ export async function CTASection() {
               <Link href="/contacto">{t('contact')}</Link>
             </Button>
           </div>
-        </ScrollReveal>
+        </ClipReveal>
       </div>
     </section>
   )

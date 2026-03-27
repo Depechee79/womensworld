@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { Building2, Camera, Heart, Sparkles } from 'lucide-react'
 
-import { ScrollReveal } from '@/components/atoms/ScrollReveal'
+import { ClipReveal } from '@/components/atoms/ClipReveal'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
@@ -33,9 +33,9 @@ export async function ServicesPreview() {
   const tServices = await getTranslations('services')
 
   return (
-    <section aria-label={tHome('title')} className="py-24 lg:py-32">
+    <section aria-label={tHome('title')} className="py-32 lg:py-48">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-16">
-        <ScrollReveal>
+        <ClipReveal>
           <div className="mb-16 text-center">
             <h2 className="font-display text-display tracking-tight text-heading">
               {tHome('title')}
@@ -44,14 +44,14 @@ export async function ServicesPreview() {
               {tHome('subtitle')}
             </p>
           </div>
-        </ScrollReveal>
+        </ClipReveal>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {SERVICES.map((service, index) => {
             const Icon = service.icon
 
             return (
-              <ScrollReveal key={service.key} delay={index * 100}>
+              <ClipReveal key={service.key} delay={index * 0.1}>
                 <Link
                   href={service.href}
                   className={cn(
@@ -78,7 +78,7 @@ export async function ServicesPreview() {
                     </div>
                   </div>
                 </Link>
-              </ScrollReveal>
+              </ClipReveal>
             )
           })}
         </div>
