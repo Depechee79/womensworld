@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { Link } from '@/i18n/navigation'
+import { JsonLd } from '@/components/atoms/JsonLd'
 import { SITE } from '@/lib/constants'
 
 import { sanityFetch } from '@sanity/lib/fetch'
@@ -154,6 +155,19 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
           )}
         </div>
       </section>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        provider: {
+          '@type': 'BeautySalon',
+          name: 'Womensworld',
+        },
+        serviceType: 'Makeup Services',
+        areaServed: {
+          '@type': 'City',
+          name: 'Barcelona',
+        },
+      }} />
     </main>
   )
 }

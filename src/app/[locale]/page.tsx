@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 
 import { SITE } from '@/lib/constants'
 import { Hero } from '@/components/organisms/Hero'
+import { JsonLd } from '@/components/atoms/JsonLd'
 import { ServicesPreview } from '@/components/organisms/ServicesPreview'
 import { PortfolioPreview } from '@/components/organisms/PortfolioPreview'
 import { TestimonialsPreview } from '@/components/organisms/TestimonialsPreview'
@@ -65,6 +66,35 @@ export default async function HomePage({ params }: HomeProps) {
       <PortfolioPreview items={portfolioItems} />
       <TestimonialsPreview items={testimonials} />
       <CTASection />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': ['LocalBusiness', 'BeautySalon'],
+        name: 'Womensworld',
+        description: 'Maquilladora profesional en Barcelona',
+        url: 'https://womensworld.vercel.app',
+        telephone: '+34644147783',
+        email: 'Elpoderfemenino29@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Barcelona',
+          addressRegion: 'Cataluna',
+          addressCountry: 'ES',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 41.3874,
+          longitude: 2.1686,
+        },
+        image: 'https://womensworld.vercel.app/og-image.jpg',
+        priceRange: '$$',
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '20:00',
+        },
+        sameAs: ['https://instagram.com/Womensworld.bcn'],
+      }} />
     </>
   )
 }

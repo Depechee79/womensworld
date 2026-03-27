@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { ContactForm } from '@/components/organisms/ContactForm'
+import { JsonLd } from '@/components/atoms/JsonLd'
 import { SITE } from '@/lib/constants'
 import { getWhatsAppUrl } from '@/lib/utils'
 
@@ -127,6 +128,19 @@ export default function ContactPage() {
           </ScrollReveal>
         </div>
       </section>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: 'Womensworld',
+        telephone: '+34644147783',
+        email: 'Elpoderfemenino29@gmail.com',
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+34644147783',
+          contactType: 'customer service',
+          availableLanguage: ['Spanish', 'English', 'Catalan'],
+        },
+      }} />
     </main>
   )
 }
