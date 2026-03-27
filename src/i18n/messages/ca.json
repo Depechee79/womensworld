@@ -39,6 +39,7 @@
   "portfolio": {
     "title": "Portfoli",
     "subtitle": "Una selecció dels meus treballs més recents",
+    "filtersLabel": "Filtres de categoria",
     "filter": {
       "all": "Tots",
       "bridal": "Núvies",

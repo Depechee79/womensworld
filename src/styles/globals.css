@@ -32,6 +32,7 @@
   --color-subtle: #D4CBC2;
   --color-accent: #C4918A;
   --color-focus: #C4918A;
+  --color-error: #C45B5D;
 
   /* ── Typography ── */
   --font-display: "Cormorant Garamond", "Georgia", serif;

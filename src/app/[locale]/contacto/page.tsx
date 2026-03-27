@@ -1,5 +1,4 @@
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
@@ -37,8 +36,9 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   }
 }
 
-export default function ContactPage() {
-  const t = useTranslations('contact')
+export default async function ContactPage({ params }: ContactPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'contact' })
 
   const whatsAppUrl = getWhatsAppUrl(SITE.phone, t('whatsappMessage'))
 

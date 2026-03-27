@@ -1,5 +1,4 @@
 import { getTranslations } from 'next-intl/server'
-import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
@@ -35,9 +34,10 @@ export async function generateMetadata({ params }: BookingPageProps): Promise<Me
   }
 }
 
-export default function BookingPage() {
-  const t = useTranslations('booking')
-  const tContact = useTranslations('contact')
+export default async function BookingPage({ params }: BookingPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'booking' })
+  const tContact = await getTranslations({ locale, namespace: 'contact' })
 
   return (
     <main>

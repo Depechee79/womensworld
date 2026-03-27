@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { SITE } from '@/lib/constants'
+import { resolveText } from '@/lib/utils'
 
 import { sanityFetch } from '@sanity/lib/fetch'
 import { PRESS_LIST } from '@sanity/lib/queries'
@@ -92,14 +93,14 @@ export default async function PressPage({ params }: PressPageProps) {
                   </div>
                   <div className="p-6">
                     <h2 className="font-display text-xl text-heading">
-                      {item.publication}
+                      {resolveText(item.publication)}
                     </h2>
                     <p className="mt-1 text-sm font-medium text-primary">
-                      {item.title}
+                      {resolveText(item.title)}
                     </p>
                     {item.description ? (
                       <p className="mt-2 text-sm text-muted">
-                        {item.description}
+                        {resolveText(item.description)}
                       </p>
                     ) : null}
                   </div>

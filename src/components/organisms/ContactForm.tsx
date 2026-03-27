@@ -87,7 +87,7 @@ export function ContactForm() {
           className="w-full rounded-sm border border-subtle bg-white px-4 py-2.5 text-sm text-heading outline-none transition-colors focus:border-primary"
         />
         {errors.name && (
-          <p className="mt-1 text-xs text-[#C45B5D]">{errors.name.message}</p>
+          <p className="mt-1 text-xs text-error">{errors.name.message}</p>
         )}
       </div>
 
@@ -103,7 +103,7 @@ export function ContactForm() {
           className="w-full rounded-sm border border-subtle bg-white px-4 py-2.5 text-sm text-heading outline-none transition-colors focus:border-primary"
         />
         {errors.email && (
-          <p className="mt-1 text-xs text-[#C45B5D]">{errors.email.message}</p>
+          <p className="mt-1 text-xs text-error">{errors.email.message}</p>
         )}
       </div>
 
@@ -151,7 +151,7 @@ export function ContactForm() {
           className="w-full resize-none rounded-sm border border-subtle bg-white px-4 py-2.5 text-sm text-heading outline-none transition-colors focus:border-primary"
         />
         {errors.message && (
-          <p className="mt-1 text-xs text-[#C45B5D]">{errors.message.message}</p>
+          <p className="mt-1 text-xs text-error">{errors.message.message}</p>
         )}
       </div>
 
@@ -174,7 +174,7 @@ export function ContactForm() {
           </span>
         </label>
         {errors.consent && (
-          <p className="mt-1 text-xs text-[#C45B5D]">{errors.consent.message}</p>
+          <p className="mt-1 text-xs text-error">{errors.consent.message}</p>
         )}
       </div>
 

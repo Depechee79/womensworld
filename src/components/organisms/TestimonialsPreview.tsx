@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
 import { ClipReveal } from '@/components/atoms/ClipReveal'
+import { resolveText } from '@/lib/utils'
 
 import type { TestimonialItem } from '@/types'
 
@@ -33,12 +34,12 @@ export async function TestimonialsPreview({ items }: TestimonialsPreviewProps) {
             </span>
 
             <p className="mt-4 font-display text-heading italic tracking-tight text-heading lg:text-2xl">
-              {testimonial ? testimonial.text : t('placeholder')}
+              {testimonial ? resolveText(testimonial.text) : t('placeholder')}
             </p>
 
             <footer className="mt-8 text-small text-muted">
               {testimonial
-                ? `\u2014 ${testimonial.name}${testimonial.serviceType ? ` \u00B7 ${testimonial.serviceType}` : ''}`
+                ? `\u2014 ${resolveText(testimonial.name)}${testimonial.serviceType ? ` \u00B7 ${testimonial.serviceType}` : ''}`
                 : `\u2014 ${t('placeholderAuthor')}`}
             </footer>
           </blockquote>

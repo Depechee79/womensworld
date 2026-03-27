@@ -39,6 +39,7 @@
   "portfolio": {
     "title": "Portfolio",
     "subtitle": "Una selección de mis trabajos más recientes",
+    "filtersLabel": "Filtros de categoría",
     "filter": {
       "all": "Todos",
       "bridal": "Novias",

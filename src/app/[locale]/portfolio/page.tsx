@@ -73,7 +73,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
       </section>
 
       {/* Filter pills */}
-      <section className="px-6 pb-12" aria-label="Filters">
+      <section className="px-6 pb-12" aria-label={t('filtersLabel')}>
         <ScrollReveal delay={200}>
           <div className="flex flex-wrap justify-center gap-3">
             {FILTER_KEYS.map((key) => (

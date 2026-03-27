@@ -39,6 +39,7 @@
   "portfolio": {
     "title": "Portfolio",
     "subtitle": "A selection of my most recent work",
+    "filtersLabel": "Category filters",
     "filter": {
       "all": "All",
       "bridal": "Bridal",

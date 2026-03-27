@@ -6,6 +6,7 @@ import { ScrollReveal } from '@/components/atoms/ScrollReveal'
 import { Link } from '@/i18n/navigation'
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { SITE } from '@/lib/constants'
+import { resolveText } from '@/lib/utils'
 
 import { sanityFetch } from '@sanity/lib/fetch'
 import { SERVICES_LIST } from '@sanity/lib/queries'
@@ -112,7 +113,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     </div>
                     <div className="p-6">
                       <h2 className="font-display text-2xl text-heading">
-                        {service.title}
+                        {resolveText(service.title)}
                       </h2>
                       {service.priceFrom != null ? (
                         <p className="mt-1 text-sm text-muted">
