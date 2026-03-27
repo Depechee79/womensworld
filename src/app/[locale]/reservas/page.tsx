@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import type { Metadata } from 'next'
 
 import { ScrollReveal } from '@/components/atoms/ScrollReveal'
+import { CalEmbed } from '@/components/organisms/CalEmbed'
 import { SITE } from '@/lib/constants'
 
 interface BookingPageProps {
@@ -57,13 +58,11 @@ export default function BookingPage() {
         </ScrollReveal>
       </section>
 
-      {/* Cal.com embed placeholder */}
+      {/* Cal.com embed */}
       <section className="px-6 pb-12" aria-label={t('title')}>
         <ScrollReveal delay={200}>
-          <div className="mx-auto flex min-h-[500px] max-w-4xl items-center justify-center rounded-sm bg-surface">
-            <p className="text-muted">
-              {t('calendarPlaceholder')}
-            </p>
+          <div className="mx-auto max-w-4xl">
+            <CalEmbed />
           </div>
         </ScrollReveal>
       </section>
