@@ -11,9 +11,9 @@
 | **Fase 1** | ✅ Completada | Next.js 16 + Tailwind v4 tokens + next-intl 3 idiomas + providers + hooks |
 | **Fase 2** | ✅ Completada | Componentes: Nav, Footer, Button, Spinner, ScrollReveal, CookieBanner, WhatsApp |
 | **Fase 3** | ✅ Completada | Paginas: Home (Hero GSAP + 4 secciones), 15 rutas, ContactForm, i18n completo |
-| **Fase 4** | 🔲 Pendiente | Sanity CMS: schemas, studio, contenido seed, queries tipadas |
-| **Fase 5** | 🔲 Pendiente | Funcionalidades: API contacto (Resend), Cal.com embed, Schema JSON-LD |
-| **Fase 6** | 🔲 Pendiente | Refinamiento visual: acercar al estilo GSP (parallax, tipografia, spacing) |
+| **Fase 4** | ✅ Completada | Sanity CMS: 6 schemas, studio /studio, 28 fotos seed, queries GROQ, ISR webhook |
+| **Fase 5** | ✅ Completada | Funcionalidades: API contacto (Resend), Cal.com embed, Schema JSON-LD |
+| **Fase 6** | ✅ Completada | Refinamiento visual: ParallaxImage, ClipReveal, TextReveal, spacing GSP |
 | **Fase 7** | 🔲 Pendiente | Testing: E2E Playwright, Lighthouse, cross-browser |
 | **Fase 8** | 🔲 Pendiente | Deploy: Vercel, dominio, verificacion produccion |
 
@@ -38,6 +38,18 @@
 | `99d9bfe` | feat: Fase 1 completa — Next.js 16 + Tailwind v4 + next-intl + providers | #1 |
 | `313337d` | feat: Fase 2 — componentes base (Nav, Footer, atoms, CookieBanner, WhatsApp) | #1 |
 | `a0df77f` | feat: Fase 3 — paginas completas con animaciones GSAP y formulario contacto | #1 |
+| `693f135` | docs: handoff sesion #1 + backlog actualizado con estado real | #1 |
+| `a3ef0ab` | feat(sanity): instalar dependencias y configuracion base | #2 |
+| `715d09d` | feat(sanity): 6 schemas tipados + studio embebido + desk structure | #2 |
+| `e2d8de5` | feat(sanity): client, queries GROQ tipadas, fetch ISR, tipos TS | #2 |
+| `59c2573` | feat(sanity): webhook revalidacion ISR con tag-based purge | #2 |
+| `57489ee` | feat(sanity): script seed con 28 fotos y contenido inicial | #2 |
+| `00e38b9` | feat(sanity): paginas conectadas a datos reales del CMS | #2 |
+| `10aa31e` | feat: formulario contacto funcional con Resend API | #2 |
+| `574eb2c` | feat: integracion Cal.com en pagina de reservas | #2 |
+| `eda1efc` | feat: schema markup JSON-LD en home, servicios y contacto | #2 |
+| `d1666a0` | feat: componentes animacion avanzada GSP + tipografia dramatica | #2 |
+| `93c272a` | feat: refinamiento visual GSP — parallax, clip-path, spacing cinematografico | #2 |
 
 ## Decisiones tomadas
 
@@ -59,29 +71,41 @@
 | Cookie consent | Custom componente | CookieBot | Gratis, lightweight |
 | Carousel | embla-carousel | Swiper | 6KB vs 40KB |
 | Formulario | react-hook-form + zod | Formik | Mas ligero, mejor DX |
+| Sanity image-url | @sanity/image-url v2 | — | Deprecation warning default export, migrar a createImageUrlBuilder futuro |
 
 ## Dependencias del proyecto
 
 ### Bloqueantes (necesita Johana)
-- [ ] Fotos originales HD (critico para calidad visual)
 - [ ] Resenas reales de clientas
 - [ ] Datos de negocio (anos, clientas atendidas)
 - [ ] NIF/NIE para aviso legal
 - [ ] Cuenta Cal.com configurada
+- [x] ~~Fotos originales HD~~ — 28 fotos subidas a Sanity (sesion #2)
 
 ### No bloqueantes (se avanza sin ellas)
 - [ ] Dominio definitivo (se usa Vercel provisional)
 - [ ] Precios orientativos (se pueden ocultar)
 - [ ] Logo (se puede disenar despues)
 - [ ] Fotos personales de Johana
+- [ ] API key real Resend (placeholder en .env.local)
 
-## Feedback de Aitor (sesion #1)
+## Feedback de Aitor
+
+### Sesion #1
 - El sitio se ha desviado del estilo de referencia (gsproductions.co.za / styleWeb.md)
 - Falta: parallax real en imagenes, tipografia fluida tipo GSP, spacing cinematografico
 - Necesita refinamiento visual para acercarse al nivel Awwwards de la referencia
 - Las fotos placeholder hacen imposible juzgar la calidad visual final
 
 ## Notas de sesion
+
+### Sesion #2 — Fases 4+5+6 completas (26 marzo 2026)
+- Fase 4: Sanity CMS completo (6 schemas, studio /studio, 28 fotos seed, queries GROQ tipadas, ISR webhook, paginas conectadas)
+- Fase 5: Resend API contacto, Cal.com embed, JSON-LD (LocalBusiness+BeautySalon, Service, contactPoint)
+- Fase 6: ParallaxImage, ClipReveal, TextReveal, LinkUnderline + tipografia dramatica + spacing cinematografico en todos los organismos
+- Build: 22 rutas, 54 paginas, 0 errores TypeScript
+- 11 commits, Sanity project s6xdf11c con 28 assets
+- Pendiente: Fase 7 (E2E tests) + Fase 8 (deploy Vercel)
 
 ### Sesion #1 — Setup completo (26 marzo 2026)
 - Revision briefing + prompt: 16 hallazgos criticos (3 librerias animacion, Lenis deprecado, fotos WhatsApp, scope enorme, etc.)
